@@ -15,6 +15,8 @@ pdftotext -f 150 -l 152 -layout ASPIRE2A-ADVANCED-JOB-MANAGEMENT-TRAINING_GUIDE.
 pdftoppm -f 150 -l 150 -singlefile -scale-to 1600 -png ASPIRE2A-ADVANCED-JOB-MANAGEMENT-TRAINING_GUIDE.pdf /tmp/nscc-gpu-page
 ```
 
+The ASPIRE2A [Resource Sanitizer notice](../SKILL.md#pbs-resource-sanitizer) was recorded on 2026-12-30, not necessarily its effective date. It does not enumerate affected queues or node profiles. For new submissions on applicable queues it supersedes older placement examples and fixed resource assumptions; verify accepted values with `qstat -f`.
+
 Prioritize current applicable site policies and server settings, then newer guidance specific to the topic, explaining discrepancies. Simple execution exercises in the Handbook do not authorize real workloads on login nodes; Quickstart p. 2 requires the scheduler. Old versions, quotas, time limits, and history retention are not permanent facts.
 
 Limited live checks on 2026-09-19 confirmed a successful user shell, enabled normal/ai routing queues in qstat -Q alongside execution queues, and the presence of myquota, myprojects, and myusage. These checks **did not establish any new researcher's ai access, current balance, every resource ratio, or software version**.

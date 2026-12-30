@@ -5,7 +5,7 @@ Reusable agent skills for A*STAR researchers working with ACRC Orion and NSCC AS
 | Skill | System | Capabilities |
 |---|---|---|
 | [acrc-hpc](skills/acrc-hpc/SKILL.md) | ACRC Orion and HPC · Slurm | Account and partition discovery on both ACRC systems, SSH key diagnosis, CPU/GPU jobs, storage, containers, cron, transfers and institutional LLM gateways |
-| [nscc-hpc](skills/nscc-hpc/SKILL.md) | NSCC ASPIRE2A · PBS Professional | Connection setup and relayed access, projects and charging, queue limits and resource-based routing, CPU/GPU/array jobs, bulk transfers, headless FreeCAD/gmsh, crash solvers, portals and inference services |
+| [nscc-hpc](skills/nscc-hpc/SKILL.md) | NSCC ASPIRE2A · PBS Professional | Connection setup and relayed access, projects and charging, queue limits and resource-based routing, CPU/GPU/array jobs, Resource Sanitizer checks, bulk transfers, headless FreeCAD/gmsh, crash solvers, portals and inference services |
 
 ## Install
 
@@ -44,6 +44,8 @@ Cluster settings change. Historical examples are not promises of current access,
 The source skills were retrieved from the two clusters on 2026-10-06. The NSCC remote copy matched the local reference copy byte for byte.
 
 Updated 2026-11-20 with dated operational observations: NSCC queue limits, resource-based routing and default charging (2026-10-10), relayed access and engineering workflows (October-November 2026), the separate older ACRC HPC cluster and SSH key diagnosis (2026-11-20), and ACRC cron and Apptainer defaults (November 2026). Account identifiers, balances, private paths and addresses remain excluded.
+
+Updated 2026-12-30 with [ASPIRE2A Resource Sanitizer guidance](skills/nscc-hpc/SKILL.md#pbs-resource-sanitizer): check placement before submission and verify the normalized resources used for SU charging with `qstat -f` afterwards.
 
 Validation covers skill metadata, local links, shell syntax, helper behavior and publication hygiene. It does not establish live scheduler acceptance or workload correctness; no real compute jobs are submitted for validation.
 

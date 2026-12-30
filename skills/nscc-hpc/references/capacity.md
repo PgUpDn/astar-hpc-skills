@@ -36,15 +36,17 @@ Login and compute nodes are **x86_64**. Binaries built for aarch64 (for example 
 
 GPU queues and `ai` are listed separately by `qstat -Q`; confirm project access before using them.
 
-**Routing follows the requested resources, not the `-q` you write.** Several execution queues are `from_route_only = True`. In the October 2026 observation, a script with `#PBS -q q2` and walltime of 2 h or less ran in `qdev`, while the same script with a 3 h walltime ran in `q2`. Submit to `normal` (or omit `-q`), choose `ncpus` and `walltime` for the queue you want, and confirm placement:
+**A queue name alone does not establish the allocation.** Several execution queues are `from_route_only = True`. In the October 2026 observation, a script with `#PBS -q q2` and walltime of 2 h or less ran in `qdev`, while the same script with a 3 h walltime ran in `q2`. Use `-q normal` for ordinary submissions, size the request for the workload and confirm both the routed queue and the accepted resources:
 
 ```bash
-qstat -x -f REPLACE_JOB_ID | grep -E 'queue|Resource_List|project'
+qstat -f REPLACE_JOB_ID | grep -E 'queue|Resource_List|project'
 ```
 
 ## Charging
 
-`myprojects` prints granted, used and remaining SU per project. The training guides and the October 2026 observation agree on CPU core-hour = 1 SU and GPU-hour = 64 SU; verify current rules. **A job without `#PBS -P` was charged to the personal project `personal-<user>`**, not to a research project. Always write the intended project explicitly, and check `qstat -x -f` once for a new script.
+`myprojects` prints granted, used and remaining SU per project. The observed rates (1 SU per CPU core-hour, 64 SU per GPU-hour) are historical; verify current project rates. **A job without `#PBS -P` was charged to the personal project `personal-<user>`**, not to a research project. Always write the intended project explicitly.
+
+Treat pre-submission estimates as provisional. On queues using the Resource Sanitizer, SU charges are based on **normalized resources**, not the original request. [Check the accepted totals](jobs.md#submission-and-verification) before reporting costs or scaling up a batch.
 
 ## Sizing guidance
 

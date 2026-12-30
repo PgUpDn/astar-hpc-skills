@@ -16,7 +16,8 @@ Quote IDs containing brackets. A finished parent array does not establish succes
 
 ## MPI, GPU, and AI jobs
 
-- Match MPI ranks and OpenMP threads per chunk to the allocation and application parallelism. Select mpirun/mpiexec for the actual MPI module. Do not assume `$MPI_NPROCS` is always defined automatically.
+- Check the [Resource Sanitizer placement and mixed-chunk rules](../SKILL.md#pbs-resource-sanitizer) before submission. If the application requires scattered chunks, stop for NSCC review rather than substituting a different topology.
+- Match MPI ranks, OpenMP threads and application workers to the normalized allocation. Changing `ncpus` does not rewrite a worker count hard-coded into a submitted script. Select mpirun/mpiexec for the actual MPI module. Do not assume `$MPI_NPROCS` is always defined automatically.
 - Inspect `$PBS_NODEFILE`; do not hard-code nodes belonging to other jobs. A chunk does not guarantee an exclusive node.
 - Preserve PBS-assigned `CUDA_VISIBLE_DEVICES`. Advanced pp. 151-152 describe a helper environment file for multiple nodes. Where present and applicable, use `source "${PBS_NODEFILE}.env"` on the appropriate nodes. Do not blindly broadcast the primary node's bindings or expose all host GPUs.
 - The ai queue needs project permission and may use `pbs102`. Query `qstat -a @pbs102` or the full job ID. Do not resubmit merely because the default server does not show the job.
@@ -24,7 +25,7 @@ Quote IDs containing brackets. A finished parent array does not establish succes
 
 ## Troubleshooting
 
-1. Submission rejected: retain the original error and check project, balance, validity, routing queue permission, resource combinations, select syntax, executable commands, ASCII punctuation, and line endings.
+1. Submission rejected: retain the original error and check the [submission details](jobs.md#submission-and-verification), especially unsupported mixed chunks, `scatter`/`vscatter` or infeasible `pack`. Also check project, balance, validity, routing queue permission, select syntax, executable commands, ASCII punctuation, and line endings.
 2. Q: inspect comments, resource requests, and queue state. Waiting can result from resource scarcity, user limits, or scheduler priority; do not repeatedly submit the same task.
 3. H: inspect Hold_Types, dependencies, and failure history. Use qrls only when the cause is understood and release is authorized.
 4. W/E: inspect requested start time, stage-in/out, output directory permissions, and logs. Collect evidence for server-side issues rather than modifying cluster services.
